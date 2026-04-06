@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tg-torrent-and-media-downloader-bot"
+version = "1.0.0"
+description = "Private Telegram console for torrent, HTTP, and media downloads on a home server"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Aria Abbasi", email = "89128045+Aria-Abbasi@users.noreply.github.com" }]
+requires-python = ">=3.11"
+dependencies = [
+    "aiogram>=3.13,<4",
+    "aiosqlite>=0.20,<1",
+    "APScheduler>=3.10,<4",
+    "fastapi>=0.111,<1",
+    "httpx>=0.27,<1",
+    "pydantic>=2.7,<3",
+    "pydantic-settings>=2.3,<3",
+    "python-dotenv>=1.0,<2",
+    "uvicorn[standard]>=0.30,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2,<10",
+    "pytest-asyncio>=0.23,<2",
+    "ruff>=0.5,<1",
+]
+
+[project.scripts]
+media-downloader-bot = "main:cli"
+
+[tool.setuptools]
+py-modules = ["config", "main", "logging_setup"]
+packages = ["bot", "bot.handlers", "db", "engine", "scheduler", "web"]
+
+[tool.setuptools.package-data]
+db = ["schema.sql"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated:starlette.exceptions.StarletteDeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = [".venv", "build", "dist", "downloads", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+ignore = ["B008", "B904", "E501", "ASYNC240"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011", "ASYNC109", "ASYNC230"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["bot", "config", "db", "engine", "logging_setup", "main", "scheduler", "web"]

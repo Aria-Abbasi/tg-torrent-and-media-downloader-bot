@@ -1,0 +1,41 @@
+# Environments and secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+
+# Data and runtime artifacts
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+*.sqlite
+downloads/
+data/
+logs/
+*.log
+*.part
+*.aria2
+
+# Tooling and coverage
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+dist/
+build/
+node_modules/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+*.swp

@@ -1,0 +1,47 @@
+services:
+  aria2:
+    image: p3terx/aria2-pro:latest
+    container_name: downloader-aria2
+    environment:
+      RPC_SECRET: ${ARIA2_SECRET:-change-me-aria2-rpc-secret}
+      RPC_PORT: "6800"
+      LISTEN_PORT: "6888"
+      DISK_CACHE: "64M"
+      PUID: "10001"
+      PGID: "10001"
+      UMASK_SET: "002"
+    volumes:
+      - downloads:/data/downloads
+      - aria2-config:/config
+    ports:
+      - "127.0.0.1:6800:6800"
+      - "6888:6888"
+      - "6888:6888/udp"
+    restart: unless-stopped
+
+  bot:
+    build:
+      context: .
+    container_name: downloader-bot
+    env_file:
+      - .env
+    environment:
+      ARIA2_RPC_URL: http://aria2:6800/jsonrpc
+      ARIA2_SECRET: ${ARIA2_SECRET:-change-me-aria2-rpc-secret}
+      DOWNLOAD_DIR: /data/downloads
+      DATABASE_PATH: /data/db/downloader.db
+      WEB_HOST: 0.0.0.0
+      WEB_PORT: "8081"
+    volumes:
+      - downloads:/data/downloads
+      - bot-data:/data/db
+    ports:
+      - "8081:8081"
+    depends_on:
+      - aria2
+    restart: unless-stopped
+
+volumes:
+  downloads:
+  bot-data:
+  aria2-config:
